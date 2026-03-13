@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAUSEWORKS | 코즈웍스</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --dark2: #181818;
+      --white: #ffffff;
+      --gray: #888888;
+      --gray2: #cccccc;
+      --orange: #FF5A1F;
+      --accent: #FF5A1F;
+      --border: rgba(255,255,255,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ─────────────────────────────────────────── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo a {
+      display: block;
+      text-decoration: none;
+    }
+    .logo svg { display: block; }
+
+    nav { display: flex; align-items: center; gap: 40px; }
+    nav a {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover, nav a.active { color: var(--white); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 48px 80px;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 60%, rgba(255,90,31,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(255,90,31,0.04) 0%, transparent 50%);
+    }
+
+    .hero-address {
+      position: absolute;
+      top: 50%;
+      right: 48px;
+      transform: translateY(-50%);
+      text-align: right;
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      color: var(--orange);
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(80px, 12vw, 160px);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      position: relative;
+    }
+
+    .hero-title .line { display: block; overflow: hidden; }
+    .hero-title .word { display: inline-block; animation: slideUp 0.9s cubic-bezier(0.16,1,0.3,1) both; }
+    .hero-title .word:nth-child(2) { animation-delay: 0.1s; }
+    .hero-title .word:nth-child(3) { animation-delay: 0.2s; }
+
+    @keyframes slideUp {
+      from { transform: translateY(110%); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .hero-sub {
+      margin-top: 40px;
+      font-size: 16px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+      max-width: 440px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.3);
+    }
+    .hero-scroll-line {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+    @keyframes scrollDown {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── WHY / NOT / TRY SECTIONS ─────────────────────── */
+    .wnt-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .wnt-block {
+      padding: 100px 60px;
+      border-right: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .wnt-block:last-child { border-right: none; }
+    .wnt-block:hover .wnt-bg { opacity: 1; }
+
+    .wnt-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,90,31,0.06) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .wnt-num {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(80px, 10vw, 140px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .wnt-num .punct {
+      color: var(--orange);
+      font-size: 0.6em;
+      vertical-align: super;
+    }
+
+    .wnt-body {
+      font-size: 15px;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.55);
+      position: relative;
+    }
+
+    .wnt-body strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    /* ── SECTION BASE ─────────────────────────────────── */
+    section { padding: 120px 48px; }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--orange);
+      margin-bottom: 20px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      max-width: 540px;
+    }
+
+    /* ── WHO WE ARE ──────────────────────────────────── */
+    .who {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .who-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .who-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+
+    .stat-item {
+      padding: 48px 36px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-plus {
+      color: var(--orange);
+      font-size: 32px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 12px;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+
+    /* ── WHAT WE DO (Services) ───────────────────────── */
+    .services { background: var(--black); }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .service-card {
+      background: var(--black);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 0.85;
+      cursor: pointer;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    .service-card:hover img { transform: scale(1.06); }
+
+    .service-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+    }
+
+    .service-card-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 24px;
+    }
+
+    .service-card-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--orange);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .service-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--white);
+    }
+
+    /* ── PROJECTS ─────────────────────────────────────── */
+    .projects { background: var(--dark); }
+
+    .projects-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .project-card:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1 / 3;
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 300px;
+      transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    .project-card:first-child img { min-height: 600px; }
+    .project-card:hover img { transform: scale(1.04); }
+
+    .project-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+    }
+
+    .project-card-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px 28px;
+    }
+
+    .project-card-client {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--orange);
+      margin-bottom: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .project-card-name {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .project-card-stat {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .project-card:not(:first-child) .project-card-name { font-size: 17px; }
+
+    .view-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--white);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 14px 28px;
+      transition: all 0.25s;
+    }
+    .view-more-btn:hover {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+    .view-more-btn svg { transition: transform 0.25s; }
+    .view-more-btn:hover svg { transform: translateX(4px); }
+
+    /* ── TESTIMONIALS ─────────────────────────────────── */
+    .testimonials {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+    }
+
+    .testimonials-label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--orange);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .testimonials-heading {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: clamp(22px, 3vw, 36px);
+      font-weight: 700;
+      margin-bottom: 64px;
+      line-height: 1.5;
+      color: var(--white);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .testimonial-card {
+      background: var(--black);
+      padding: 48px 40px;
+      transition: background 0.3s;
+    }
+    .testimonial-card:hover { background: var(--dark2); }
+
+    .testimonial-quote {
+      font-size: 32px;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 20px;
+      font-family: 'Inter', serif;
+    }
+
+    .testimonial-text {
+      font-size: 15px;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 32px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .testimonial-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .testimonial-role {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 80px 48px 48px;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand {}
+    .footer-brand-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+    .footer-brand-desc {
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .footer-nav-title {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--orange);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .footer-nav-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-nav-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-nav-links a:hover { color: var(--white); }
+
+    .footer-contact-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .footer-contact-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      font-weight: 600;
+      min-width: 32px;
+    }
+    .footer-contact-value {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 32px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ── NEWSLETTER ───────────────────────────────────── */
+    .newsletter-bar {
+      background: var(--orange);
+      padding: 60px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .newsletter-text {
+      color: var(--white);
+    }
+
+    .newsletter-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .newsletter-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      flex-shrink: 0;
+    }
+
+    .newsletter-input {
+      width: 300px;
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-right: none;
+      color: var(--white);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.6); }
+
+    .newsletter-btn {
+      padding: 14px 28px;
+      background: var(--white);
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .newsletter-btn:hover { background: var(--black); color: var(--white); }
+
+    /* ── DIVIDER ──────────────────────────────────────── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── SCROLL REVEAL ───────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── MARQUEE ──────────────────────────────────────── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      background: var(--dark2);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 60px;
+      animation: marquee 25s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .marquee-item span { color: var(--orange); margin: 0 8px; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── MOBILE ──────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      header { padding: 0 24px; }
+      nav { gap: 24px; }
+      .hero { padding: 0 24px 60px; }
+      .hero-address { display: none; }
+      .wnt-section { grid-template-columns: 1fr; }
+      .wnt-block { border-right: none; border-bottom: 1px solid var(--border); padding: 60px 24px; }
+      section { padding: 80px 24px; }
+      .who-inner { grid-template-columns: 1fr; gap: 48px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card:first-child { grid-column: auto; grid-row: auto; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 40px; }
+      .newsletter-bar { flex-direction: column; align-items: flex-start; }
+      .newsletter-form { width: 100%; }
+      .newsletter-input { flex: 1; width: auto; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+
+    @media (max-width: 640px) {
+      nav a { font-size: 11px; }
+      nav { gap: 16px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .who-stats { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    /* ── CHATBOT FAB ── */
+    .chatbot-fab {
+      position: fixed; bottom: 32px; right: 32px; z-index: 2000;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: var(--orange); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(255,90,31,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+    }
+    .chatbot-fab:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(255,90,31,0.55); }
+    .chatbot-fab .close-icon { display: none; }
+    .chatbot-fab.open .chat-icon { display: none; }
+    .chatbot-fab.open .close-icon { display: block; }
+    .chatbot-badge {
+      position: absolute; top: 6px; right: 6px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #ff3b30; border: 2px solid var(--black);
+    }
+
+    /* ── CHATBOT PANEL ── */
+    .chatbot-panel {
+      position: fixed; bottom: 108px; right: 32px; z-index: 1999;
+      width: 360px; background: var(--dark);
+      border: 1px solid var(--border); border-radius: 8px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.6);
+      opacity: 0; transform: translateY(16px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .chatbot-panel.open {
+      opacity: 1; transform: translateY(0) scale(1);
+      pointer-events: all;
+    }
+
+    .chat-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .chat-header-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #34c759;
+    }
+    .chat-header-title { font-size: 15px; font-weight: 700; }
+    .chat-header-sub { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+    .chat-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+
+    .chat-field label {
+      display: block; font-size: 11px; letter-spacing: 0.12em;
+      color: var(--orange); font-weight: 600; margin-bottom: 6px;
+    }
+    .chat-field input,
+    .chat-field textarea {
+      width: 100%; background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border); color: var(--white);
+      font-family: inherit; font-size: 14px;
+      padding: 10px 14px; outline: none;
+      transition: border-color 0.2s;
+      border-radius: 3px;
+    }
+    .chat-field input:focus,
+    .chat-field textarea:focus { border-color: var(--orange); }
+    .chat-field textarea { resize: none; height: 80px; }
+
+    .chat-submit {
+      width: 100%; padding: 14px;
+      background: var(--orange); color: var(--white);
+      font-weight: 700; font-size: 14px; letter-spacing: 0.05em;
+      border: none; cursor: pointer; font-family: inherit;
+      border-radius: 3px; transition: background 0.2s; margin-top: 4px;
+    }
+    .chat-submit:hover { background: #e04e18; }
+    .chat-submit:disabled { background: rgba(255,255,255,0.15); cursor: not-allowed; }
+
+    .chat-success {
+      padding: 40px 24px; text-align: center; display: none;
+    }
+    .chat-success-icon { font-size: 40px; margin-bottom: 16px; }
+    .chat-success-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .chat-success-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ────────────────────────────────── -->
+<header>
+  <div class="logo">
+    <a href="/">
+      <svg width="90" height="40" viewBox="0 0 112 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M55.452 4.17571L55.3276 3.95466C55.2874 3.87967 55.2473 3.80862 55.2031 3.73757C55.1229 3.59942 55.0386 3.46126 54.9503 3.34284L54.8178 3.15337C54.7175 3.01127 54.6131 2.87706 54.5047 2.75864L54.3923 2.62839C54.2679 2.48234 54.1394 2.34419 53.9909 2.20998L53.9147 2.13498C53.7621 1.99288 53.6096 1.85473 53.4491 1.74025L53.3929 1.69683C53.2243 1.56262 53.0477 1.43236 52.867 1.3021L52.8189 1.27053C52.6342 1.15211 52.4456 1.03764 52.2489 0.93501L52.1887 0.903437C51.996 0.804755 51.7873 0.710016 51.6027 0.627123L51.5144 0.595551C51.3217 0.516605 51.125 0.445551 50.9243 0.382395L50.8039 0.346871C50.6152 0.291609 50.4025 0.244244 50.2259 0.200824L50.0653 0.17319C49.8807 0.137665 49.7001 0.110037 49.5154 0.0903012L49.2786 0.0666186C49.1261 0.0666186 48.9736 0.046875 48.821 0.046875C48.7608 0.046875 48.7046 0.046875 48.6444 0.046875H48.536H25.2554C11.3472 0.046875 0.0681287 11.2966 0.00390625 24.9581V25.0054C0.0681287 38.6709 11.3472 50.0429 25.2554 50.0429H39.4686C40.6768 49.9936 41.8545 49.6546 42.8989 49.0554C43.9434 48.4561 44.8231 47.6149 45.4614 46.6049C45.9748 45.7817 46.3182 44.867 46.4718 43.9132C46.6254 42.9594 46.5862 41.9851 46.3566 41.0462C46.1269 40.1073 45.7113 39.2221 45.1334 38.4413C44.5555 37.6605 43.8268 36.9995 42.9888 36.4959C41.8184 35.7838 40.4716 35.4015 39.0953 35.3907L25.1631 35.367C18.3394 35.367 15.1765 31.6842 15.1484 24.9975C15.1203 18.3109 18.3274 14.7346 25.1631 14.7346H44.0806L59.5783 45.8944C60.0082 46.7674 60.609 47.5485 61.3461 48.1931C62.0833 48.8377 62.9424 49.333 63.8744 49.6509C64.8063 49.9687 65.7928 50.1028 66.7775 50.0455C67.7622 49.9881 68.7258 49.7404 69.6131 49.3166C71.3914 48.4481 72.7465 46.9212 73.3809 45.071C74.0153 43.2207 73.8772 41.1986 72.9968 39.4485L55.452 4.17571Z" fill="white"/>
+        <path d="M107.839 0.746661C106.954 0.324501 105.993 0.0781499 105.01 0.0216912C104.028 -0.0347675 103.044 0.0997802 102.114 0.417634C101.185 0.735488 100.329 1.2304 99.5938 1.87409C98.8591 2.51778 98.2606 3.2976 97.8327 4.16894L86.9469 26.0486L76.0612 4.16894C75.6337 3.29725 75.0354 2.51706 74.3008 1.87308C73.5661 1.2291 72.7095 0.733983 71.7799 0.41608C70.8504 0.0981781 69.8662 -0.0362644 68.8838 0.0204625C67.9013 0.0771893 66.9399 0.323969 66.0546 0.746661C64.2756 1.61444 62.9195 3.14113 62.2843 4.9914C61.6491 6.84168 61.7867 8.86423 62.6668 10.6148L80.1875 45.8323C80.662 46.7824 81.3371 47.622 82.1677 48.2952C82.9983 48.9683 83.9653 49.4596 85.0042 49.7362L85.1367 49.7717C85.2892 49.8112 85.4457 49.8388 85.5983 49.8664C85.6866 49.8664 85.7749 49.9059 85.8672 49.9177C85.9595 49.9296 86.1121 49.9414 86.2325 49.9533C86.3529 49.9651 86.4693 49.9809 86.5897 49.9888H87.3082C87.4286 49.9888 87.545 49.9651 87.6654 49.9533C87.7859 49.9414 87.9103 49.9335 88.0307 49.9177L88.2996 49.8664C88.4562 49.8388 88.6087 49.8112 88.7612 49.7717C88.8054 49.7717 88.8535 49.7441 88.9017 49.7322C89.1024 49.677 89.3031 49.6177 89.4958 49.5506C91.3344 48.8937 92.8433 47.5626 93.7064 45.8363L111.227 10.6188C112.107 8.86759 112.245 6.84446 111.61 4.99355C110.975 3.14264 109.619 1.61523 107.839 0.746661Z" fill="white"/>
+      </svg>
+    </a>
+  </div>
+
+  <nav>
+    <a href="/" class="active">HOME</a>
+    <a href="/page/about">ABOUT</a>
+    <a href="/page/works/list">WORKS</a>
+    <a href="/page/news">NEWS</a>
+    <a href="/page/careers">CAREERS</a>
+    <a href="/page/contact">CONTACT</a>
+  </nav>
+</header>
+
+
+<!-- ── HERO ──────────────────────────────────── -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+
+  <div class="hero-address">
+    서울특별시 서초구 서운로 13<br>
+    중앙로얄오피스텔 2101호<br>
+    Tel. 02-6956-7956
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">CAUSEWORKS — Since 2011</p>
+    <h1 class="hero-title">
+      <span class="line"><span class="word">Why</span></span>
+      <span class="line"><span class="word">Not</span></span>
+      <span class="line"><span class="word">Try</span></span>
+    </h1>
+    <p class="hero-sub">
+      기업의 사회공헌이 '일회성 활동'이 아닌<br>
+      '지속적인 경험'으로 계속해서 더 많은<br>
+      사람들에게 닿을 수 있도록
+    </p>
+  </div>
+
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+
+<!-- ── WHY / NOT / TRY ─────────────────────── -->
+<div class="wnt-section">
+  <div class="wnt-block reveal">
+    <div class="wnt-bg"></div>
+    <div class="wnt-num">Why<span class="punct">?</span></div>
+    <div class="wnt-body">
+      <strong>기업의 CSR, 이제 시대를 앞서는 혁신이 필요합니다</strong>
+      사회공헌 활동이 단순한 의무에서 벗어나, 기업과 사회 모두에게 의미 있는 가치를 만들어낼 수 있도록 새로운 관점이 필요합니다.
+    </div>
+  </div>
+  <div class="wnt-block reveal reveal-delay-1">
+    <div class="wnt-bg"></div>
+    <div class="wnt-num">Not<span class="punct">.</span></div>
+    <div class="wnt-body">
+      <strong>기존의 방식을 그대로 따르지 않습니다</strong>
+      CSR의 본질을 깊이 이해하고, 더 많은 사람들이 쉽게 접근하고 참여할 수 있는 혁신적인 방법을 찾아냅니다.
+    </div>
+  </div>
+  <div class="wnt-block reveal reveal-delay-2">
+    <div class="wnt-bg"></div>
+    <div class="wnt-num">Try<span class="punct">!</span></div>
+    <div class="wnt-body">
+      <strong>지속적인 경험을 만들어냅니다</strong>
+      기업의 사회공헌이 '일회성 활동'이 아닌 '지속적인 경험'으로 계속해서 더 많은 사람들에게 닿을 수 있도록 함께합니다.
+    </div>
+  </div>
+</div>
+
+
+<!-- ── MARQUEE ─────────────────────────────── -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">CSR Project Planning <span>✦</span></span>
+    <span class="marquee-item">CSR Operations <span>✦</span></span>
+    <span class="marquee-item">CSR Marketing <span>✦</span></span>
+    <span class="marquee-item">Platform Development <span>✦</span></span>
+    <span class="marquee-item">CLAB Biz <span>✦</span></span>
+    <span class="marquee-item">Content Production <span>✦</span></span>
+    <span class="marquee-item">Brand Design <span>✦</span></span>
+    <span class="marquee-item">Social Impact+ <span>✦</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">CSR Project Planning <span>✦</span></span>
+    <span class="marquee-item">CSR Operations <span>✦</span></span>
+    <span class="marquee-item">CSR Marketing <span>✦</span></span>
+    <span class="marquee-item">Platform Development <span>✦</span></span>
+    <span class="marquee-item">CLAB Biz <span>✦</span></span>
+    <span class="marquee-item">Content Production <span>✦</span></span>
+    <span class="marquee-item">Brand Design <span>✦</span></span>
+    <span class="marquee-item">Social Impact+ <span>✦</span></span>
+  </div>
+</div>
+
+
+<!-- ── WHO WE ARE ─────────────────────────── -->
+<section class="who">
+  <div class="who-inner">
+    <div>
+      <p class="section-label reveal">WHO WE ARE</p>
+      <h2 class="section-title reveal reveal-delay-1">
+        공익비즈니스<br>전문가 그룹
+      </h2>
+      <p class="section-desc reveal reveal-delay-2">
+        코즈웍스는 기업, 공공기관, 비영리 단체가 가치 있는 일을 더 많은 사람들과 나눌 수 있도록 최적의 크리에이티브 솔루션을 만드는 공익비즈니스 전문가 그룹입니다.<br><br>
+        가치 있는 일에는 언제나 코즈웍스가 함께합니다.
+      </p>
+    </div>
+    <div class="who-stats reveal reveal-delay-3">
+      <div class="stat-item">
+        <div class="stat-num">2011<span class="stat-plus" style="font-size:24px;color:rgba(255,255,255,0.2)"> ~</span></div>
+        <div class="stat-label">SINCE</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">412<span class="stat-plus">+</span></div>
+        <div class="stat-label">PARTNERS</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1015<span class="stat-plus">+</span></div>
+        <div class="stat-label">PROJECTS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── WHAT WE DO (Services) ──────────────── -->
+<section class="services">
+  <div class="services-header reveal">
+    <div>
+      <p class="section-label">WHAT WE DO</p>
+      <h2 class="section-title">8가지 전문 서비스</h2>
+    </div>
+    <a href="/page/about" class="view-more-btn">
+      MORE ABOUT US
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/card_01.png" alt="CSR 프로젝트 기획 및 제안" loading="lazy" />
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <div class="service-card-num">01</div>
+        <div class="service-card-title">CSR 프로젝트<br>기획 및 제안</div>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/card_02.png" alt="CSR 프로젝트 운영" loading="lazy" />
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <div class="service-card-num">02</div>
+        <div class="service-card-title">CSR 프로젝트<br>운영</div>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/card_03.png" alt="CSR 마케팅" loading="lazy" />
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <div class="service-card-num">03</div>
+        <div class="service-card-title">CSR 마케팅</div>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/card_04.png" alt="CSR 플랫폼 커스텀 구축 및 운영" loading="lazy" />
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <div class="service-card-num">04</div>
+        <div class="service-card-title">CSR 플랫폼<br>커스텀 구축 및 운영</div>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/card_05.png" alt="CLAB Biz" loading="lazy" />
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <div class="service-card-num">05</div>
+        <div class="service-card-title">CLAB Biz</div>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/card_06.png" alt="콘텐츠 제작" loading="lazy" />
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <div class="service-card-num">06</div>
+        <div class="service-card-title">콘텐츠 제작</div>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/card_07.png" alt="브랜드 디자인" loading="lazy" />
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <div class="service-card-num">07</div>
+        <div class="service-card-title">브랜드 디자인</div>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/card_08.png" alt="소셜임팩트+" loading="lazy" />
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <div class="service-card-num">08</div>
+        <div class="service-card-title">소셜임팩트+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── PROJECTS ────────────────────────────── -->
+<section class="projects">
+  <div class="projects-header reveal">
+    <div>
+      <p class="section-label">PROJECTS</p>
+      <h2 class="section-title">함께한 프로젝트들</h2>
+    </div>
+    <a href="/page/works/list" class="view-more-btn">
+      VIEW ALL WORKS
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/project_01.png" alt="지금은 충전중" />
+      <div class="project-card-overlay"></div>
+      <div class="project-card-info">
+        <div class="project-card-client">현대자동차</div>
+        <div class="project-card-name">지금은 충전중</div>
+        <div class="project-card-stat">신청인원 5,283명</div>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-1">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/project_02.png" alt="뱅크잇" />
+      <div class="project-card-overlay"></div>
+      <div class="project-card-info">
+        <div class="project-card-client">은행연합회</div>
+        <div class="project-card-name">뱅크잇</div>
+        <div class="project-card-stat">20개 은행 기부 플랫폼</div>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-2">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/project_03.png" alt="지구톡톡" />
+      <div class="project-card-overlay"></div>
+      <div class="project-card-info">
+        <div class="project-card-client">GS칼텍스</div>
+        <div class="project-card-name">지구톡톡</div>
+        <div class="project-card-stat">12,467개 후기</div>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-1">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/project_04.png" alt="기부온" />
+      <div class="project-card-overlay"></div>
+      <div class="project-card-info">
+        <div class="project-card-client">롯데화학군</div>
+        <div class="project-card-name">기부온</div>
+        <div class="project-card-stat">연간 15,000건+ 참여</div>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-2">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/project_05.png" alt="알지?" />
+      <div class="project-card-overlay"></div>
+      <div class="project-card-info">
+        <div class="project-card-client">임팩트비즈니스재단</div>
+        <div class="project-card-name">알지?</div>
+        <div class="project-card-stat">누적 참여 1,500만+</div>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-3">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/project_06.png" alt="해피빈 굿액션" />
+      <div class="project-card-overlay"></div>
+      <div class="project-card-info">
+        <div class="project-card-client">네이버 해피빈</div>
+        <div class="project-card-name">굿액션 캠페인</div>
+        <div class="project-card-stat">570개 캠페인 운영</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <img src="https://www.causeworks.co.kr/front/common/2025/images/project_07.png" alt="CSR 연구소 클랩" />
+      <div class="project-card-overlay"></div>
+      <div class="project-card-info">
+        <div class="project-card-client">임팩트비즈니스재단</div>
+        <div class="project-card-name">CSR 연구소 클랩</div>
+        <div class="project-card-stat">43만건+ 응원댓글</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── TESTIMONIALS ───────────────────────── -->
+<section class="testimonials">
+  <p class="testimonials-label reveal">VOICE</p>
+  <h2 class="testimonials-heading reveal reveal-delay-1">함께하는 사람들의 목소리</h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">
+        대중이 참여하고 실천하는 사회공헌 플랫폼에 대한 전문성을 갖춘 코즈웍스가 앞으로 더욱더 성장해 나가기를 바랍니다.
+      </p>
+      <div class="testimonial-author">
+        <span class="testimonial-name">이영준 팀장</span>
+        <span class="testimonial-role">LG화학 사회공헌팀</span>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">
+        진정성과 PR, 두 마리 토끼를 잡는 차별화된 경쟁력. 실질적인 변화를 우선시하면서도 브랜드 가치를 효과적으로 전달해 주었습니다.
+      </p>
+      <div class="testimonial-author">
+        <span class="testimonial-name">이현상 책임</span>
+        <span class="testimonial-role">GS칼텍스 홍보팀</span>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">
+        우리의 비전과 가치를 깊이 이해하고, 따뜻함과 깊이가 묻어나는 결과물을 만들어주었습니다.
+      </p>
+      <div class="testimonial-author">
+        <span class="testimonial-name">문종수 팀장</span>
+        <span class="testimonial-role">한국해비타트 마케팅팀</span>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">
+        전문성 있는 솔루션으로 지속가능한 가치를 발굴하고 실천할 수 있도록 도움을 주었습니다.
+      </p>
+      <div class="testimonial-author">
+        <span class="testimonial-name">이태재 부부장</span>
+        <span class="testimonial-role">우리금융지주 ESG경영부</span>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">
+        말이 행동이 되고, 행동이 지속 가능한 임팩트가 되는 곳. 코즈웍스에서 일하는 것이 자랑스럽습니다.
+      </p>
+      <div class="testimonial-author">
+        <span class="testimonial-name">이준성 부실장</span>
+        <span class="testimonial-role">코즈웍스</span>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">
+        더 나은 사회를 위해 임팩트 있는 사업을 함께 만들어간다는 것. 매일 의미 있는 일을 합니다.
+      </p>
+      <div class="testimonial-author">
+        <span class="testimonial-name">이인화 선임매니저</span>
+        <span class="testimonial-role">코즈웍스</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── NEWSLETTER ─────────────────────────── -->
+<div class="newsletter-bar">
+  <div class="newsletter-text">
+    <div class="newsletter-title">뉴스레터 구독</div>
+    <div class="newsletter-sub">코즈웍스의 최신 소식과 CSR 트렌드를 받아보세요</div>
+  </div>
+  <form class="newsletter-form" onsubmit="return false;">
+    <input class="newsletter-input" type="email" placeholder="이메일을 입력해주세요" />
+    <button class="newsletter-btn">구독하기</button>
+  </form>
+</div>
+
+
+<!-- ── FOOTER ─────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg width="80" height="36" viewBox="0 0 112 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:20px;opacity:0.6">
+        <path d="M55.452 4.17571L55.3276 3.95466C55.2874 3.87967 55.2473 3.80862 55.2031 3.73757C55.1229 3.59942 55.0386 3.46126 54.9503 3.34284L54.8178 3.15337C54.7175 3.01127 54.6131 2.87706 54.5047 2.75864L54.3923 2.62839C54.2679 2.48234 54.1394 2.34419 53.9909 2.20998L53.9147 2.13498C53.7621 1.99288 53.6096 1.85473 53.4491 1.74025L53.3929 1.69683C53.2243 1.56262 53.0477 1.43236 52.867 1.3021L52.8189 1.27053C52.6342 1.15211 52.4456 1.03764 52.2489 0.93501L52.1887 0.903437C51.996 0.804755 51.7873 0.710016 51.6027 0.627123L51.5144 0.595551C51.3217 0.516605 51.125 0.445551 50.9243 0.382395L50.8039 0.346871C50.6152 0.291609 50.4025 0.244244 50.2259 0.200824L50.0653 0.17319C49.8807 0.137665 49.7001 0.110037 49.5154 0.0903012L49.2786 0.0666186C49.1261 0.0666186 48.9736 0.046875 48.821 0.046875C48.7608 0.046875 48.7046 0.046875 48.6444 0.046875H48.536H25.2554C11.3472 0.046875 0.0681287 11.2966 0.00390625 24.9581V25.0054C0.0681287 38.6709 11.3472 50.0429 25.2554 50.0429H39.4686C40.6768 49.9936 41.8545 49.6546 42.8989 49.0554C43.9434 48.4561 44.8231 47.6149 45.4614 46.6049C45.9748 45.7817 46.3182 44.867 46.4718 43.9132C46.6254 42.9594 46.5862 41.9851 46.3566 41.0462C46.1269 40.1073 45.7113 39.2221 45.1334 38.4413C44.5555 37.6605 43.8268 36.9995 42.9888 36.4959C41.8184 35.7838 40.4716 35.4015 39.0953 35.3907L25.1631 35.367C18.3394 35.367 15.1765 31.6842 15.1484 24.9975C15.1203 18.3109 18.3274 14.7346 25.1631 14.7346H44.0806L59.5783 45.8944C60.0082 46.7674 60.609 47.5485 61.3461 48.1931C62.0833 48.8377 62.9424 49.333 63.8744 49.6509C64.8063 49.9687 65.7928 50.1028 66.7775 50.0455C67.7622 49.9881 68.7258 49.7404 69.6131 49.3166C71.3914 48.4481 72.7465 46.9212 73.3809 45.071C74.0153 43.2207 73.8772 41.1986 72.9968 39.4485L55.452 4.17571Z" fill="white"/>
+        <path d="M107.839 0.746661C106.954 0.324501 105.993 0.0781499 105.01 0.0216912C104.028 -0.0347675 103.044 0.0997802 102.114 0.417634C101.185 0.735488 100.329 1.2304 99.5938 1.87409C98.8591 2.51778 98.2606 3.2976 97.8327 4.16894L86.9469 26.0486L76.0612 4.16894C75.6337 3.29725 75.0354 2.51706 74.3008 1.87308C73.5661 1.2291 72.7095 0.733983 71.7799 0.41608C70.8504 0.0981781 69.8662 -0.0362644 68.8838 0.0204625C67.9013 0.0771893 66.9399 0.323969 66.0546 0.746661C64.2756 1.61444 62.9195 3.14113 62.2843 4.9914C61.6491 6.84168 61.7867 8.86423 62.6668 10.6148L80.1875 45.8323C80.662 46.7824 81.3371 47.622 82.1677 48.2952C82.9983 48.9683 83.9653 49.4596 85.0042 49.7362L85.1367 49.7717C85.2892 49.8112 85.4457 49.8388 85.5983 49.8664C85.6866 49.8664 85.7749 49.9059 85.8672 49.9177C85.9595 49.9296 86.1121 49.9414 86.2325 49.9533C86.3529 49.9651 86.4693 49.9809 86.5897 49.9888H87.3082C87.4286 49.9888 87.545 49.9651 87.6654 49.9533C87.7859 49.9414 87.9103 49.9335 88.0307 49.9177L88.2996 49.8664C88.4562 49.8388 88.6087 49.8112 88.7612 49.7717C88.8054 49.7717 88.8535 49.7441 88.9017 49.7322C89.1024 49.677 89.3031 49.6177 89.4958 49.5506C91.3344 48.8937 92.8433 47.5626 93.7064 45.8363L111.227 10.6188C112.107 8.86759 112.245 6.84446 111.61 4.99355C110.975 3.14264 109.619 1.61523 107.839 0.746661Z" fill="white"/>
+      </svg>
+      <div class="footer-brand-name">CAUSEWORKS</div>
+      <p class="footer-brand-desc">
+        공익비즈니스 전문가 그룹<br>
+        기업, 공공기관, 비영리 단체가<br>
+        가치 있는 일을 나눌 수 있도록
+      </p>
+    </div>
+
+    <div>
+      <p class="footer-nav-title">MENU</p>
+      <ul class="footer-nav-links">
+        <li><a href="/">HOME</a></li>
+        <li><a href="/page/about">ABOUT</a></li>
+        <li><a href="/page/works/list">WORKS</a></li>
+        <li><a href="/page/news">NEWS</a></li>
+        <li><a href="/page/careers">CAREERS</a></li>
+        <li><a href="/page/contact">CONTACT</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-nav-title">CONTACT</p>
+      <div class="footer-contact-item">
+        <span class="footer-contact-label">ADD</span>
+        <span class="footer-contact-value">서울특별시 서초구 서운로 13<br>중앙로얄오피스텔 2101호</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-label">TEL</span>
+        <span class="footer-contact-value">02-6956-7956</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-label">FAX</span>
+        <span class="footer-contact-value">02-6956-7955</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-label">E</span>
+        <span class="footer-contact-value">contact_us@causeworks.co.kr</span>
+      </div>
+      <div style="margin-top:24px">
+        <p class="footer-nav-title">FAMILY SITE</p>
+        <ul class="footer-nav-links">
+          <li><a href="https://basket.fund/" target="_blank">Basket</a></li>
+          <li><a href="https://iba.or.kr/" target="_blank">IBA</a></li>
+          <li><a href="https://clab.iba.or.kr/" target="_blank">CLAB</a></li>
+          <li><a href="https://blog.naver.com/causeworks" target="_blank">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© CAUSEWORKS CORP. ALL RIGHT RESERVED.</p>
+    <div class="footer-links">
+      <a href="#">개인정보처리방침</a>
+      <a href="#">이용약관</a>
+      <a href="https://blog.naver.com/causeworks" target="_blank">블로그</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Animate stats counter
+  function animateCount(el, target) {
+    const duration = 2000;
+    const start = performance.now();
+    const update = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target);
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(update);
+  }
+
+  const statNums = document.querySelectorAll('.stat-num');
+  const statIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const text = el.textContent;
+        const num = parseInt(text.replace(/\D/g,''));
+        if (num && num !== 2011) {
+          // Keep the suffix
+          const suffix = text.replace(/[\d]/g,'');
+          animateCount({ set textContent(v){ el.childNodes[0].textContent = v; } }, num);
+        }
+        statIo.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  statNums.forEach(el => statIo.observe(el));
+
+  // Header active nav on scroll
+  const sections = ['top'];
+  window.addEventListener('scroll', () => {
+    const header = document.querySelector('header');
+    if (window.scrollY > 80) {
+      header.style.background = 'rgba(10,10,10,0.96)';
+    } else {
+      header.style.background = 'rgba(10,10,10,0.85)';
+    }
+  });
+
+</script>
+
+<!-- CHATBOT FAB -->
+<button class="chatbot-fab" id="chatFab" aria-label="상담 신청">
+  <!-- 말풍선 SVG -->
+  <svg class="chat-icon" width="26" height="26" viewBox="0 0 24 24" fill="none">
+    <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <!-- 닫기 SVG -->
+  <svg class="close-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+    <path d="M18 6L6 18M6 6l12 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <span class="chatbot-badge" id="chatBadge"></span>
+</button>
+
+<!-- CHATBOT PANEL -->
+<div class="chatbot-panel" id="chatPanel">
+  <div class="chat-header">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="chat-header-dot"></span>
+        <span class="chat-header-title">코즈웍스 상담 신청</span>
+      </div>
+      <div class="chat-header-sub">평일 09:00 – 18:00 운영</div>
+    </div>
+  </div>
+
+  <!-- 폼 -->
+  <form class="chat-body" id="chatForm">
+    <div class="chat-field">
+      <label>이름</label>
+      <input type="text" name="name" placeholder="홍길동" required />
+    </div>
+    <div class="chat-field">
+      <label>연락처</label>
+      <input type="tel" name="phone" placeholder="010-0000-0000" required />
+    </div>
+    <div class="chat-field">
+      <label>이메일</label>
+      <input type="email" name="email" placeholder="example@company.com" />
+    </div>
+    <div class="chat-field">
+      <label>문의 내용</label>
+      <textarea name="message" placeholder="문의하실 내용을 입력해주세요"></textarea>
+    </div>
+    <button type="submit" class="chat-submit" id="chatSubmitBtn">신청하기</button>
+  </form>
+
+  <!-- 성공 메시지 -->
+  <div class="chat-success" id="chatSuccess">
+    <div class="chat-success-icon">✅</div>
+    <div class="chat-success-title">신청이 완료되었습니다!</div>
+    <div class="chat-success-desc">담당자가 빠른 시일 내에<br>연락드리겠습니다.</div>
+  </div>
+</div>
+
+<script>
+  // ── CHATBOT ──────────────────────────────
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwvGrhNFWjj8COq4mHKOTS34GcB8-uwjSdAONiVr_fvfEA8ynHjY57X3w2XTroim_Y2/exec';
+
+  const chatFab       = document.getElementById('chatFab');
+  const chatPanel     = document.getElementById('chatPanel');
+  const chatBadge     = document.getElementById('chatBadge');
+  const chatForm      = document.getElementById('chatForm');
+  const chatSuccess   = document.getElementById('chatSuccess');
+  const chatSubmitBtn = document.getElementById('chatSubmitBtn');
+
+  chatFab.addEventListener('click', () => {
+    const isOpen = chatPanel.classList.toggle('open');
+    chatFab.classList.toggle('open', isOpen);
+    if (isOpen) chatBadge.style.display = 'none';
+  });
+
+  chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    chatSubmitBtn.disabled = true;
+    chatSubmitBtn.textContent = '전송 중...';
+
+    const data = {
+      name:    chatForm.name.value,
+      phone:   chatForm.phone.value,
+      email:   chatForm.email.value,
+      message: chatForm.message.value,
+    };
+
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(data),
+      });
+    } catch (_) {}
+
+    chatForm.style.display = 'none';
+    chatSuccess.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
